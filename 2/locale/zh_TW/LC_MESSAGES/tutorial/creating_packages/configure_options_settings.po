@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: conan 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-10 13:00+0000\n"
+"POT-Creation-Date: 2026-12-01 09:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -350,11 +350,20 @@ msgid ""
 "the ``2a899fd0da3125064bf9328b8db681cd82899d56`` package installed."
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:242
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:241
+msgid ""
+"Note also that the ``fmt`` dependency is marked as ``Skip`` in the second "
+"run. The ``fmt`` static library has already been linked inside the ``hello`` "
+"shared library, so its binary is not necessary to use ``hello``, and Conan "
+"doesn't need to download or install it. See :ref:`skipped "
+"binaries<reference_binary_model_skipped_binaries>` for more information."
+msgstr ""
+
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:247
 msgid "C libraries"
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:244
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:249
 msgid ""
 "There are other typical cases where you want to delete certain settings. "
 "Imagine that you are packaging a C library. When you build this library, "
@@ -366,14 +375,14 @@ msgid ""
 "method:"
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:251
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:256
 msgid ""
 "def configure(self):\n"
 "    self.settings.rm_safe(\"compiler.cppstd\")\n"
 "    self.settings.rm_safe(\"compiler.libcxx\")"
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:257
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:262
 msgid ""
 "Please, note that deleting these settings in the ``configure()`` method will "
 "not only modify the package ID calculation but will also affect how the "
@@ -381,17 +390,17 @@ msgid ""
 "not exist."
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:263
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:268
 msgid ""
 "From Conan 2.4, the above ``configure()`` is not necessary if the  "
 "``languages = \"C\"`` recipe attribute is defined (experimental)."
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:267
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:272
 msgid "Header-only libraries"
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:269
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:274
 msgid ""
 "A similar case happens with packages that package :ref:`header-only "
 "libraries<creating_packages_other_header_only>`. In that case, there's no "
@@ -403,13 +412,13 @@ msgid ""
 "method inside another recipe method called ``package_id()``:"
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:278
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:283
 msgid ""
 "def package_id(self):\n"
 "    self.info.clear()"
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:284
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:289
 msgid ""
 "We will explain the ``package_id()`` method later and explain how you can "
 "customize the way the package ID for the package is calculated. You can also "
@@ -417,35 +426,35 @@ msgid ""
 "if you want to know how this method works in more detail."
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:291
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:296
 msgid ""
 "`JFrog Academy Conan 2 Essentials Module 2, Lesson 11: Configuring Settings "
 "And Options <https://academy.jfrog.com/path/conan-cc-package-manager/conan-2-"
 "essentials-module-2-package-creation-and-uploading?utm_source=Conan+Docs>`__"
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:292
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:297
 msgid ":ref:`Header-only packages<creating_packages_other_header_only>`."
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:293
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:298
 msgid ""
 "Check the binary compatibility :ref:`compatibility.py extension "
 "<reference_extensions_binary_compatibility>`."
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:294
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:299
 msgid ""
 "Conan :ref:`package types<reference_conanfile_attributes_package_type>`."
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:295
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:300
 msgid ""
 ":ref:`Setting package_id_mode for requirements "
 "<reference_conanfile_methods_requirements_package_id_mode>`."
 msgstr ""
 
-#: ../../../tutorial/creating_packages/configure_options_settings.rst:296
+#: ../../../tutorial/creating_packages/configure_options_settings.rst:301
 msgid ""
 "Read the :ref:`binary model reference<reference_binary_model>` for a full "
 "view of the Conan binary model."

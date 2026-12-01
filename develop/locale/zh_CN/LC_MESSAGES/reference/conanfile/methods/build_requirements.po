@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: conan develop\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 15:09+0000\n"
+"POT-Creation-Date: 2026-12-01 09:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -83,10 +83,11 @@ msgid ""
 "of the dependency graph, and they will not become part of possible generated "
 "lockfiles or package lists, with a potential impact on future "
 "reproducibility. Also, in most cases, Conan is able to mark tool and test "
-"requirements as unnecessary (``Skip``), avoiding the download of the heavy "
-"binaries, just downloading the recipe which is usually very fast. That means "
-"that in most cases these ``confs`` are not necessary and the Conan defaults "
-"are good, please use them being aware of the tradeoffs."
+"requirements as unnecessary (``Skip``, see :ref:`skipped "
+"binaries<reference_binary_model_skipped_binaries>`), avoiding the download "
+"of the heavy binaries, just downloading the recipe which is usually very "
+"fast. That means that in most cases these ``confs`` are not necessary and "
+"the Conan defaults are good, please use them being aware of the tradeoffs."
 msgstr ""
 
 #: ../../../reference/conanfile/methods/build_requirements.rst:30
@@ -353,11 +354,20 @@ msgid ""
 "possible transitive dependencies of the direct tool requirements."
 msgstr ""
 
-#: ../../../reference/conanfile/methods/build_requirements.rst:176
-msgid "**Best practices**"
+#: ../../../reference/conanfile/methods/build_requirements.rst:174
+msgid ""
+"Both ``tool_requires()`` and ``test_requires()`` also accept the "
+"experimental :ref:`git trait<reference_conanfile_methods_requirements_git>`, "
+"to obtain the recipe of the requirement from a public GitHub repository "
+"instead of from a Conan remote. It is intended for the open source community "
+"and discouraged in production, see :ref:`devops_git_requires`."
 msgstr ""
 
 #: ../../../reference/conanfile/methods/build_requirements.rst:178
+msgid "**Best practices**"
+msgstr ""
+
+#: ../../../reference/conanfile/methods/build_requirements.rst:180
 msgid ""
 "``tool_requires`` are exclusively for build time **tools**, not for "
 "libraries that would be included and linked into the consumer package. For "
@@ -365,7 +375,7 @@ msgid ""
 "custom trait values."
 msgstr ""
 
-#: ../../../reference/conanfile/methods/build_requirements.rst:179
+#: ../../../reference/conanfile/methods/build_requirements.rst:181
 msgid ""
 "The ``self.test_requires()`` and ``self.tool_requires()`` methods should "
 "exclusively be used in the ``build_requirements()`` method, with the only "
@@ -376,18 +386,23 @@ msgid ""
 "should be used."
 msgstr ""
 
-#: ../../../reference/conanfile/methods/build_requirements.rst:184
+#: ../../../reference/conanfile/methods/build_requirements.rst:186
 msgid ""
 "Follow the :ref:`tutorial about consuming Conan packages as "
 "tools<consuming_packages_tool_requires>`."
 msgstr ""
 
-#: ../../../reference/conanfile/methods/build_requirements.rst:185
+#: ../../../reference/conanfile/methods/build_requirements.rst:187
 msgid ""
 "Read the :ref:`tutorial about creating tool_requires "
 "packages<tutorial_other_tool_requires_packages>`."
 msgstr ""
 
-#: ../../../reference/conanfile/methods/build_requirements.rst:186
+#: ../../../reference/conanfile/methods/build_requirements.rst:188
 msgid ":ref:`examples_graph_tool_requires_protobuf`"
+msgstr ""
+
+#: ../../../reference/conanfile/methods/build_requirements.rst:189
+msgid ""
+":ref:`Requirements from Git repositories (experimental)<devops_git_requires>`"
 msgstr ""

@@ -105,20 +105,6 @@ message("")
 restore_cmake_message_indent()
 
 
-message(STATUS "Configuring 'versions.json' file to the sphinx config directory...")
-file(MAKE_DIRECTORY "${PROJ_OUT_REPO_DOCS_CONFIG_DIR}")
-configure_file(
-    "${PROJ_CMAKE_CUSTOM_DIR}/versions.json.in"
-    "${PROJ_OUT_REPO_DOCS_CONFIG_DIR}/versions.json"
-    @ONLY)
-remove_cmake_message_indent()
-message("")
-message("From:  ${PROJ_CMAKE_CUSTOM_DIR}/versions.json.in")
-message("To:    ${PROJ_OUT_REPO_DOCS_CONFIG_DIR}/versions.json")
-message("")
-restore_cmake_message_indent()
-
-
 if (NOT UPDATE_POT_REQUIRED AND
     NOT UPDATE_CONAN_REQUIRED)
     message(STATUS "No need to update .pot files and conan sources.")

@@ -1,0 +1,775 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2016-2026, JFrog
+# This file is distributed under the same license as the conan package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: conan 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 09:29+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../devops/git_requires.rst:4
+msgid "Requirements from Git repositories"
+msgstr ""
+
+#: ../../../common/experimental_warning.inc:3
+msgid ""
+"This feature is experimental and subject to breaking changes. See :ref:`the "
+"Conan stability<stability>` section for more information."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:10
+msgid ""
+"Conan can obtain the recipe of a dependency directly from a public GitHub "
+"repository, without using any Conan server or remote. The recipe declares, "
+"together with the requirement, the repository that contains the "
+"``conanfile.py`` of that dependency, using the new ``git`` argument (trait) "
+"of the requirements:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:14
+msgid ""
+"def requirements(self):\n"
+"    self.requires(\"mylib/1.0\", git=\"myuser/mylib\")"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:19
+msgid ""
+"The ``git`` argument is just a **hint**. The requirement is still ``mylib/"
+"1.0``, and it keeps its priority: Conan only uses the repository to obtain "
+"the recipe when ``mylib/1.0`` is not already available in the local cache. "
+"If it can be resolved from the local cache, the ``git`` argument is ignored. "
+"Please read the :ref:`design section<devops_git_requires_design>` to "
+"understand how this works and what it implies."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:24
+msgid ""
+"This is an **experimental** feature, which means that its syntax, behavior "
+"and limitations can change in future Conan versions, and those changes will "
+"not be considered breaking. Please read :ref:`the Conan "
+"stability<stability>` section for more information, and report your feedback "
+"and use cases in the `Conan issue tracker <https://github.com/conan-io/conan/"
+"issues>`_."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:31
+msgid ""
+"This is a feature **designed for the open source community**. Its usage in "
+"production by companies and organizations is **strongly discouraged**. A "
+"``git`` requirement is just a pointer to a repository on the internet: there "
+"is no server, no binaries, no control over what is served, no immutability "
+"guarantees, and the recipe hardcodes the origin of its dependencies. Check "
+"the :ref:`limitations<devops_git_requires_limitations>` and "
+"the :ref:`recommended alternatives for "
+"production<devops_git_requires_production>` below."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:39
+msgid "Use cases"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:41
+msgid ""
+"The goal of this feature is to make life easier for open source developers, "
+"in two main scenarios:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:43
+msgid ""
+"**Making a library available to others without any infrastructure**. If the "
+"library is not included in `ConanCenter <https://conan.io/center>`_ (yet, or "
+"ever), the maintainer only needs to add a ``conanfile.py`` at the root of "
+"the library repository. Users can then depend on it right away, by adding "
+"the ``git`` argument to their requirement. There is no need to host a Conan "
+"server, to upload any package, to contribute a recipe to ConanCenter, to "
+"maintain a :ref:`local-recipes-index "
+"repository<devops_local_recipes_index>`, or even to configure any remote "
+"with :command:`conan remote add` in the machine of the users."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:50
+msgid ""
+"**Defining the relationships between different open source projects**. "
+"Because the ``git`` requirements are resolved transitively, a project can "
+"declare its own dependencies in its ``conanfile.py`` with ``git`` arguments "
+"too. The users of that project don't need to know about those dependencies "
+"or to know where they live. Conan will follow the chain of repositories as "
+"it computes the dependency graph, again without any server."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:57
+msgid "Example"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:59
+msgid ""
+"Let's say that we maintain the ``mylib`` library, in the ``https://"
+"github.com/myuser/mylib`` repository. We add to the root of the repository a "
+"regular ``conanfile.py`` recipe, with the library own sources in the same "
+"repository:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:62
+msgid "*conanfile.py* at the root of the mylib repository"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:62
+msgid ""
+"from conan import ConanFile\n"
+"from conan.tools.cmake import CMake, CMakeToolchain, cmake_layout\n"
+"\n"
+"\n"
+"class MyLibRecipe(ConanFile):\n"
+"    name = \"mylib\"\n"
+"    version = \"1.0\"\n"
+"    package_type = \"library\"\n"
+"    settings = \"os\", \"compiler\", \"build_type\", \"arch\"\n"
+"    options = {\"shared\": [True, False]}\n"
+"    default_options = {\"shared\": False}\n"
+"    exports_sources = \"CMakeLists.txt\", \"src/*\", \"include/*\"\n"
+"\n"
+"    def layout(self):\n"
+"        cmake_layout(self)\n"
+"\n"
+"    def generate(self):\n"
+"        CMakeToolchain(self).generate()\n"
+"\n"
+"    def build(self):\n"
+"        cmake = CMake(self)\n"
+"        cmake.configure()\n"
+"        cmake.build()\n"
+"\n"
+"    def package(self):\n"
+"        cmake = CMake(self)\n"
+"        cmake.install()\n"
+"\n"
+"    def package_info(self):\n"
+"        self.cpp_info.libs = [\"mylib\"]"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:96
+msgid ""
+"Any other user, or another of our projects, can now consume ``mylib`` by "
+"declaring the requirement and the repository, with the format "
+"``<organization or user>/<repository>``:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:99
+msgid "*conanfile.py* of the consumer"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:99
+msgid ""
+"from conan import ConanFile\n"
+"\n"
+"class MyAppRecipe(ConanFile):\n"
+"    settings = \"os\", \"compiler\", \"build_type\", \"arch\"\n"
+"    generators = \"CMakeDeps\", \"CMakeToolchain\"\n"
+"\n"
+"    def requirements(self):\n"
+"        self.requires(\"mylib/1.0\", git=\"myuser/mylib\")"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:111
+msgid ""
+"The first time the consumer is installed, Conan doesn't find ``mylib/1.0`` "
+"in the local cache, so it clones the repository to get its recipe. As the "
+"repositories don't contain binaries, we need to build the package from "
+"source:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:114
+msgid ""
+"$ conan install . --build=missing\n"
+"...\n"
+"======== Computing dependency graph ========\n"
+"mylib/1.0: Not found in local cache, resolving from git remote 'https://"
+"github.com/myuser/mylib.git'\n"
+"Cloning git repository 'https://github.com/myuser/mylib.git'...\n"
+"...\n"
+"mylib/1.0: Using git commit as the recipe revision: <commit>\n"
+"Exported: mylib/1.0#<commit> (2026-11-30 12:10:41 UTC)\n"
+"..."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:126
+msgid ""
+"The next time the recipe is already in the local cache, so Conan will not "
+"contact GitHub again:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:128
+msgid ""
+"$ conan install . --build=missing\n"
+"...\n"
+"======== Computing dependency graph ========\n"
+"mylib/1.0: Found in cache (configured via git remote 'https://github.com/"
+"myuser/mylib.git')\n"
+"..."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:136
+msgid ""
+"The recipes obtained from a Git repository can in turn use the ``git`` "
+"argument for their own requirements. For example, if ``mylib`` depended on "
+"another of our libraries, its recipe could contain:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:139
+msgid "*conanfile.py* in the mylib repository"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:139
+msgid ""
+"def requirements(self):\n"
+"    self.requires(\"otherlib/2.0\", git=\"myuser/otherlib\")"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:145
+msgid ""
+"The ``MyAppRecipe`` consumer above does not need to change: Conan will clone "
+"``myuser/mylib``, then it will find the requirement to ``otherlib``, and "
+"clone ``myuser/otherlib``. If the same package is reached through different "
+"paths of the graph, it is only cloned once, the following ones are found in "
+"the local cache."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:155
+msgid "Design: the git argument is only a hint"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:159
+msgid ""
+"The requirement ``name/version`` keeps its priority. In "
+"``self.requires(\"mylib/1.0\", git=\"myuser/mylib\")``, the requirement is "
+"``mylib/1.0``, and Conan resolves it as it does with any other requirement. "
+"The ``git`` argument is only a **hint**, that Conan uses to obtain the "
+"recipe from the repository when ``mylib/1.0`` is not already available in "
+"the local cache. If the requirement can be resolved from the local cache, "
+"the ``git`` argument is ignored."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:164
+msgid ""
+"The ``git`` argument doesn't change what the requirement means, it is not a "
+"pin to a source, and it doesn't define a different kind of dependency. It is "
+"a convenience that lets Conan find a recipe that it wouldn't otherwise have. "
+"When Conan resolves a requirement that has a ``git`` argument, this is the "
+"order of priority:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:168
+msgid ""
+"**Mechanisms that redefine the requirement**. If the package is "
+"in :ref:`editable mode<editable_packages>`, if "
+"a :ref:`[replace_requires]<reference_config_files_profiles_replace_requires>` "
+"of the profile replaces the requirement with a different package (different "
+"name, version, user or channel), or if the requirement is in the "
+"``[platform_requires]`` of the profile, then that mechanism has priority and "
+"the ``git`` argument is ignored. Conan informs about it with a message for "
+"editables, and with a warning for replacements. Note that for "
+"``[platform_requires]`` Conan still clones the repository and exports the "
+"recipe, before using the platform requirement. A ``[replace_requires]`` that "
+"only adds a revision to the same requirement is not a different package, "
+"see :ref:`pinning a commit<devops_git_requires_pinning>`."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:176
+msgid ""
+"**The local cache**. If a recipe for the requirement is in the local cache, "
+"it is used and the ``git`` argument is ignored: the repository is not "
+"contacted. It doesn't matter how the recipe got to the cache: it can be the "
+"result of a previous clone, of a :command:`conan export` or :command:`conan "
+"create`, or it can have been downloaded from a remote."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:179
+msgid ""
+"**The Git repository**, only if the recipe is not in the local cache. Conan "
+"clones the repository and exports the recipe to the local cache. The remotes "
+"are not used to find the recipe: if the local cache is empty, the recipe is "
+"obtained from the repository even if a configured remote contains the same "
+"``mylib/1.0``. No remote is needed for this, it works even with ``--no-"
+"remote``."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:184
+msgid "This design has some consequences that are important to know:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:186
+msgid ""
+"**Changing the git argument has no effect while the recipe is in the local "
+"cache**. If a requirement is changed from ``git=\"myuser/mylib@v1\"`` to "
+"``git=\"myuser/mylib@v2\"``, Conan will still use the recipe in the cache, "
+"that was obtained from ``v1``, until it is refreshed with ``--update``, or "
+"removed from the cache with :command:`conan remove \"mylib/1.0\" -c`."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:190
+msgid ""
+"**The origin of the recipe in the cache doesn't matter**. If ``mylib/1.0`` "
+"was previously downloaded from a remote, that recipe is used, and the "
+"``git`` argument is ignored. Conan will say ``Found in cache`` even if the "
+"recipe didn't come from the repository. To use the repository even if a "
+"different revision of the recipe is in the local cache, :ref:`pin the "
+"commit<devops_git_requires_pinning>`."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:194
+msgid ""
+"**The first requirement resolved wins**. If different requirements for the "
+"same package in the dependency graph use a different ``ref``, the first one "
+"that is resolved provides the recipe, and the others use it, whatever their "
+"``git`` argument is."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:197
+msgid ""
+"**Refreshing the recipe from the repository**. The ``--update`` argument is "
+"the way to ask for it. Each requirement is then resolved from its own "
+"``ref``, and if they end up in different commits of the same package, Conan "
+"reports a version conflict. The remotes are checked afterwards, as with any "
+"other requirement, but for the exact revision that comes from the repository "
+"(the commit), so a recipe obtained from the repository is not replaced by a "
+"remote one."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:202
+msgid ""
+"**Version ranges are the exception**. A range cannot be resolved without "
+"knowing which version the repository declares. In this case, the repository "
+"is always the source of the version, and the local cache and the remotes are "
+"not used to choose it: with ``mylib/[>=1.0 <2]`` and a remote that contains "
+"``mylib/1.5``, the version declared by the repository is the one that is "
+"used. If the cache or the remotes need to take priority, use an exact "
+"version. See :ref:`the details about version "
+"ranges<devops_git_requires_version_ranges>`."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:210
+msgid "Syntax"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:212
+msgid ""
+"The value of the ``git`` argument is a string with the format "
+"``\"<organization or user>/<repository>[@<ref>]\"``:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:218
+msgid "Value"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:219
+msgid "Source of the recipe"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:220
+msgid "``git=\"myuser/mylib\"``"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:221
+msgid "The latest commit of the default branch of the repository"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:222
+msgid "``git=\"myuser/mylib@main\"``"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:223
+msgid "The latest commit of the ``main`` branch"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:224
+msgid "``git=\"myuser/mylib@v1.0\"``"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:225
+msgid "The commit that the ``v1.0`` tag points to"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:226
+msgid "``git=\"myuser/mylib@<commit>\"``"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:227
+msgid "The given commit"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:229
+msgid "The following rules apply:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:231
+msgid ""
+"The repository ``myuser/mylib`` is always cloned from ``https://github.com/"
+"myuser/mylib.git``. At this moment only repositories in ``github.com`` are "
+"supported."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:233
+msgid ""
+"The recipe must be a ``conanfile.py`` located at the **root** of the "
+"repository (at the given ``ref``)."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:234
+msgid ""
+"The ``ref`` is everything after the first ``@``. It must be a single and "
+"valid branch, tag or commit name, with no whitespaces, not starting with ``-"
+"``, and not containing characters that Git does not allow in the names of "
+"references like ``~ ^ : ? * [ \\`` or ``..``. Conan raises an error "
+"otherwise, and also if there is a trailing ``@`` with an empty ``ref``."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:237
+msgid ""
+"The ``git`` argument can be used "
+"in :ref:`self.requires()<reference_conanfile_methods_requirements>`, and "
+"also in ``self.tool_requires()`` and ``self.test_requires()``, see "
+"the :ref:`reference of the git "
+"trait<reference_conanfile_methods_requirements_git>`. It is only available "
+"in these methods in ``conanfile.py`` recipes. It cannot be used with the "
+"``requires`` class attributes, in ``conanfile.txt`` files, or in the ``--"
+"requires`` command line argument."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:245
+msgid "How it works"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:247
+msgid ""
+"Following the :ref:`order of priority explained "
+"above<devops_git_requires_design>`, when Conan finds a requirement with the "
+"``git`` argument and the recipe is not in the local cache, while it is "
+"computing the dependency graph:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:250
+msgid ""
+"Conan clones the repository (it runs the ``git`` executable, so it needs to "
+"be installed) in the ``git_clones`` folder of the local cache storage, and "
+"checks out the ``ref`` if there is one."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:252
+msgid ""
+"The ``conanfile.py`` is exported to the local cache, as the :command:`conan "
+"export` command would do, but forcing the recipe revision to be the Git "
+"commit, as in :ref:`revision_mode = \"scm\"<revision_mode_attribute>`."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:254
+msgid ""
+"The dependency graph computation continues as if the recipe had been found "
+"in a remote, with the Git commit as the recipe revision of the requirement. "
+"Then, the binary has to be built from source, typically with ``--"
+"build=missing``."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:258
+msgid ""
+"The clones in the ``git_clones`` folder are just scratch space. They are "
+"removed by the :ref:`conan cache clean<reference_commands_cache>` command, "
+"and recreated if necessary. The recipes already exported to the local cache "
+"are not affected by this."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:264
+msgid "Name and version of the package"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:266
+msgid ""
+"The requirement defines the ``name`` and ``version`` that the consumer "
+"expects, like ``mylib/1.0`` in ``self.requires(\"mylib/1.0\", git=\"myuser/"
+"mylib\")``. The recipe in the repository must be consistent with them:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:269
+msgid ""
+"If the recipe declares the ``name`` and/or the ``version``, either as "
+"attributes or in its ``set_version()`` method, they must match the ones in "
+"the requirement. If they don't match, Conan raises an error."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:271
+msgid ""
+"If the recipe doesn't declare the ``name`` or the ``version``, the ones of "
+"the requirement are used."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:272
+msgid ""
+"Version ranges are supported, like ``self.requires(\"mylib/[>=1.0 <2]\", "
+"git=\"myuser/mylib\")``. In this case, Conan first clones the repository, "
+"then it reads the version that the recipe declares, which must be inside the "
+"range, and it uses that version. Note that the range doesn't choose between "
+"several versions: the repository (at the given ``ref``) provides one single "
+"version, and Conan only checks that it is inside the range. This requires "
+"the recipe to declare its own version."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:280
+msgid ""
+"As Conan needs to read the version declared by the repository, the "
+"requirements with a version range are the exception to "
+"the :ref:`design<devops_git_requires_design>`: they don't use the local "
+"cache, nor the remotes, to resolve the version. The recipe is exported again "
+"from the existing clone every time (without contacting GitHub), or the "
+"repository is cloned again if the clone is no longer in the ``git_clones`` "
+"folder, for example after a :command:`conan cache clean`, even if the recipe "
+"is in the local cache."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:288
+msgid ""
+"The default branch of a repository is usually ahead of the last released "
+"version. If the ``main`` branch of ``mylib`` is already declaring the "
+"version ``1.1`` but we ask for ``self.requires(\"mylib/1.0\", git=\"myuser/"
+"mylib\")``, Conan will fail because the recipe creates ``mylib/1.1``. Use a "
+"``ref`` that points to the desired version, like ``git=\"myuser/"
+"mylib@v1.0\"``, or use a version range like ``mylib/[>=1.0 <2]`` if any "
+"version in the range is valid."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:296
+msgid "Revisions, pinning and reproducibility"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:298
+msgid ""
+"The recipe revision of the packages obtained from Git is **the commit** that "
+"has been cloned. It is the revision that Conan shows in the output and "
+"stores in the lockfiles, like ``mylib/1.0#<commit>``."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:301
+msgid ""
+"As branches and tags can move to different commits, a ``git`` requirement "
+"without a ``ref``, or with a branch ``ref``, does not guarantee that all the "
+"users will get the same recipe. The following mechanisms help with "
+"reproducibility:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:304
+msgid ""
+"Once a recipe is in the local cache, Conan will keep using it, as the "
+"``git`` argument is only a hint. To check the repository for new commits, "
+"use the :command:`--update` argument, for example :command:`conan install . "
+"--build=missing --update`. Conan fetches the new changes in the existing "
+"clone, and if there are new commits, the exported recipe has a new revision. "
+"If the ``ref`` is a full commit, there is nothing to update, as a commit "
+"cannot change: Conan does not fetch anything from the existing clone."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:311
+msgid ""
+"Use a ``ref`` that is a tag or a commit in the ``git`` argument. Note that "
+"only a commit is immutable, Git tags can be moved. Alternatively, the commit "
+"can also be defined as the revision of the requirement, like "
+"``self.requires(\"mylib/1.0#<commit>\", git=\"myuser/mylib\")``. It is an "
+"error to define both a revision in the requirement and a ``ref`` in the "
+"``git`` argument of the same requirement. As the exact revision is searched "
+"in the local cache, this also makes Conan use the repository when a "
+"different revision of the same recipe is already in the local cache, for "
+"example one downloaded from a remote."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:317
+msgid ""
+"Use :ref:`lockfiles<tutorial_versioning_lockfiles>`. As the lockfile "
+"contains the recipe revision, that is the commit, installing with the "
+"lockfile will always check out the same commit, even in a clean local cache, "
+"and even if the branch has advanced in the meantime."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:321
+msgid ""
+"$ conan install . --build=missing --lockfile-out=conan.lock\n"
+"# the branch of mylib advances, and the local cache is cleaned\n"
+"$ conan install . --build=missing --lockfile=conan.lock  # still builds the "
+"original commit"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:327
+msgid ""
+"It is possible to pin a commit outside of the recipes, for example in a "
+"profile, "
+"with :ref:`[replace_requires]<reference_config_files_profiles_replace_requires>` "
+"adding the revision to the requirement:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:331
+msgid "*myprofile*"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:331
+msgid ""
+"[replace_requires]\n"
+"mylib/1.0: mylib/1.0#<commit>"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:341
+msgid "Limitations"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:343
+msgid ""
+"This feature is intentionally limited, and it is not a replacement for Conan "
+"repositories. Please keep in mind that:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:345
+msgid ""
+"**It cannot store binaries**. The Git repositories only provide the recipes, "
+"and the packages have to be built from source in every machine, typically "
+"with ``--build=missing``. To share binaries between machines and teams, the "
+"recommended way is to use a :ref:`Conan server <artifactory_ce_cpp>`, as in "
+"any production environment."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:348
+msgid ""
+"Only **public GitHub** repositories are intended to be used (``https://"
+"github.com/<organization or user>/<repository>.git``). Other Git hosting "
+"services and custom URLs are not supported. Conan does not manage any "
+"credentials, it just runs :command:`git clone`, so private repositories are "
+"not a supported use case."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:351
+msgid ""
+"It requires the ``git`` executable installed in the system, and network "
+"access to ``github.com`` when a recipe is obtained for the first time, and "
+"whenever it is refreshed (``--update``). The whole repository is cloned, it "
+"is not a shallow clone."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:354
+msgid ""
+"The recipe must be a ``conanfile.py`` at the root of the repository, so "
+"there can only be one recipe per repository."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:355
+msgid ""
+"The ``git`` argument is only available in the ``self.requires()``, "
+"``self.tool_requires()`` and ``self.test_requires()`` methods of the "
+"recipes. It is not available as an attribute, in ``conanfile.txt`` or in the "
+"command line."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:358
+msgid ""
+"The ``pre_export`` and "
+"``post_export`` :ref:`hooks<reference_extensions_hooks>` are not executed "
+"when the recipes obtained from the repositories are exported."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:360
+msgid ""
+"The :ref:`python_requires<reference_extensions_python_requires>` of the "
+"recipes obtained from a repository are not supported. They are not searched "
+"in the remotes, only in the local cache, and the ``git`` argument is not "
+"available for them. They only work if each ``python_requires`` happens to be "
+"already in the local cache, otherwise exporting the recipe fails with a "
+"``Cannot resolve python_requires`` error."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:364
+msgid ""
+"The recipe is not immutable. It can change if the ``ref`` is a branch or a "
+"tag, or if the repository is modified or removed. Conan doesn't store the "
+"recipes anywhere else than in the local cache of every machine."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:366
+msgid ""
+"The origin of the dependencies is hardcoded in the recipes. Conan generally "
+"decouples the abstract requirements like ``mylib/1.0`` from the place they "
+"are stored in remotes, and that allows to replace and move the packages, to "
+"use package promotions, etc. The ``git`` argument couples the requirement to "
+"a repository, and the only way to change it is to modify the recipe."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:375
+msgid "Recommendations for production and organizations"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:377
+msgid ""
+"Using ``git`` requirements in production environments of companies and "
+"organizations is strongly discouraged. In these cases, it is typically "
+"necessary to control the origin and the lifecycle of the third party "
+"dependencies, to have reproducible builds, to scan, audit and sign the "
+"recipes and the packages, and to avoid being affected by external changes "
+"and outages. Please note that the recipe of a ``git`` requirement is Python "
+"code that is downloaded from the internet and executed in the machine, with "
+"no more filters than the ``ref`` that is used, and without the "
+"``pre_export`` and ``post_export`` hooks that an organization could use for "
+"policies, signing or scanning."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:385
+msgid "The recommended alternatives are:"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:387
+msgid ""
+"Using packages from ConanCenter by following the :ref:`recommendations for "
+"production environments<devops_consuming_conan_center>`, and hosting those "
+"packages in your own server."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:389
+msgid ""
+"Sharing recipes of libraries not suitable for ConanCenter, with "
+"a :ref:`local-recipes-index repository<devops_local_recipes_index>`."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:390
+msgid ""
+"Building the binaries from the recipes and :ref:`storing them in a Conan "
+"server<artifactory_ce_cpp>` under your control, following the :ref:`Conan "
+"guidelines<guidelines>`."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:393
+msgid ""
+"Note that recipes from any source, including third party ones, can use the "
+"``git`` argument in their requirements. If your organization wants to make "
+"sure that this feature is not being used, the recipes of the dependencies "
+"should be reviewed for it."
+msgstr ""
+
+#: ../../../devops/git_requires.rst:400
+msgid ""
+":ref:`Reference of the git trait of the "
+"requirements<reference_conanfile_methods_requirements_git>`"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:401
+msgid ":ref:`Local Recipes Index Repository<devops_local_recipes_index>`"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:402
+msgid ""
+":ref:`Using ConanCenter packages in production "
+"environments<devops_consuming_conan_center>`"
+msgstr ""
+
+#: ../../../devops/git_requires.rst:403
+msgid ":ref:`Security guidelines<security_guidelines>`"
+msgstr ""

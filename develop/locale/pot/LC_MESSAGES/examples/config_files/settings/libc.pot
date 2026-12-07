@@ -1,0 +1,335 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2016-2026, JFrog
+# This file is distributed under the same license as the conan package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: conan develop\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 22:16+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../examples/config_files/settings/libc.rst:4
+msgid "Model the libc version (glibc) in your settings"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:6
+msgid ""
+"By default, Conan does not model the C library (libc) that Linux binaries "
+"are linked against. A binary built in a system with a recent glibc can fail "
+"to run in a system with an older one, even if both use the same compiler and "
+"compiler version."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:10
+msgid "There are several approaches to deal with this:"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:12
+msgid ""
+"Build with a relatively old glibc, so the binaries also work in systems with "
+"newer versions. This is what ConanCenter does."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:14
+msgid ""
+"Model the Linux distribution and its version in the settings, instead of the "
+"libc. This approach works well for many users, scales better and is more "
+"intuitive, as each distribution version also defines the versions of the "
+"other system libraries, not only the glibc one:"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:18
+#: ../../../examples/config_files/settings/libc.rst:48
+msgid "**settings_user.yml**"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:18
+msgid ""
+"os:\n"
+"  Linux:\n"
+"    distro:\n"
+"      null:\n"
+"      ubuntu:\n"
+"        version: [\"20.04\", \"22.04\", \"24.04\"]\n"
+"      rhel:\n"
+"        version: [\"8\", \"9\"]"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:30
+msgid ""
+"Model the libc and its version explicitly in the settings, so binaries built "
+"against different versions get a different ``package_id``."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:33
+msgid ""
+"This example shows the last approach, extending the settings with a "
+"``settings_user.yml`` file and defining the compatibility between libc "
+"versions in the ``compatibility.py`` plugin."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:38
+msgid ""
+"To understand better this example, it is highly recommended to read "
+"previously the reference about :ref:`customizing "
+"settings<reference_config_files_customizing_settings>` and the :ref:`binary "
+"compatibility plugin<reference_extensions_binary_compatibility>`."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:44
+msgid "Extend the settings"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:46
+msgid ""
+"Add the libc as a sub-setting of ``os=Linux``, with the version nested under "
+"each libc implementation:"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:48
+msgid ""
+"os:\n"
+"  Linux:\n"
+"    libc:\n"
+"      null:\n"
+"      gnu:\n"
+"        version: [\"2.28\", \"2.31\", \"2.35\", \"2.39\"]\n"
+"      musl:\n"
+"        version: [\"1.2.4\", \"1.2.5\"]"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:60
+msgid ""
+"This follows the same structure that the default ``settings.yml`` uses for "
+"the ``os.subsystem.ios_version`` of ``Macos``:"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:63
+msgid ""
+"Nesting ``version`` under each implementation keeps the glibc and musl "
+"versions separated."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:64
+msgid ""
+"The ``null`` value keeps valid the existing Linux profiles and binaries that "
+"don't define a libc."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:65
+msgid ""
+"Listing the versions explicitly instead of using ``ANY`` means that a new "
+"glibc version has to be added before it can be used. This is usually "
+"desired, as it forces an explicit decision."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:68
+msgid "Copy the file into your ``[CONAN_HOME]/`` folder:"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:70
+msgid "$ conan config install settings_user.yml"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:76
+msgid ""
+"The ``settings_user.yml``, the ``compatibility.py`` plugin and the profiles "
+"of this example would typically be part of the full configuration of your "
+"organization, installed with ``conan config install <git-url>`` or ``conan "
+"config install-pkg``. See :ref:`reference_commands_conan_config_install` "
+"and :ref:`reference_commands_conan_config_install_pkg`."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:81
+msgid ""
+"As ``libc`` is a sub-setting of ``os``, it is taken into account in the "
+"``package_id`` of every recipe that declares the ``os`` setting, without "
+"modifying the recipes."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:86
+msgid "Define the libc in your profiles"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:88
+msgid "**profiles/linux**"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:88
+msgid ""
+"[settings]\n"
+"os=Linux\n"
+"os.libc=gnu\n"
+"os.libc.version=2.31\n"
+"arch=x86_64\n"
+"build_type=Release\n"
+"compiler=gcc\n"
+"compiler.version=13\n"
+"compiler.libcxx=libstdc++11\n"
+"compiler.cppstd=gnu17"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:103
+msgid ""
+"These values describe the system where the binaries will run, so it is "
+"recommended to define them explicitly in the profiles. "
+"The :ref:`detect_api<reference_config_files_profiles_detect_api>` provides "
+"an experimental ``detect_libc()`` function, but it detects the libc of the "
+"machine running Conan, which is not correct when cross-building or building "
+"against a sysroot."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:110
+msgid "Define the compatibility between libc versions"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:112
+msgid ""
+"glibc is backward compatible. A binary built against an older glibc runs in "
+"systems with a newer one. With the settings above, though, a consumer using "
+"``os.libc.version=2.39`` will not find a binary built with "
+"``os.libc.version=2.31``, because their ``package_id`` is different."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:116
+msgid ""
+"To fall back to binaries built against older versions, add a new factor to "
+"the ``compatibility.py`` plugin in ``[CONAN_HOME]/extensions/plugins/"
+"compatibility/``:"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:119
+msgid "**compatibility.py**"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:119
+msgid ""
+"from conan.tools.scm import Version\n"
+"...\n"
+"\n"
+"def libc_compat(conanfile):\n"
+"    libc = conanfile.settings.get_safe(\"os.libc\")\n"
+"    version = conanfile.settings.get_safe(\"os.libc.version\")\n"
+"    if not libc or not version:\n"
+"        return []\n"
+"    known = conanfile.settings.possible_values()[\"os\"][\"Linux\"][\"libc\"]"
+"[libc][\"version\"]\n"
+"    # Closest older version first\n"
+"    older = sorted((v for v in known if Version(v) < Version(version)), "
+"key=Version, reverse=True)\n"
+"    return [[{\"os.libc.version\": v} for v in older]] if older else []\n"
+"\n"
+"\n"
+"def compatibility(conanfile):\n"
+"    ...\n"
+"    # Append more factors for your custom compatibility rules here\n"
+"    factors.extend(libc_compat(conanfile))\n"
+"    ..."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:142
+msgid ""
+"``conanfile.settings.possible_values()`` returns the merged definition of "
+"``settings.yml`` and ``settings_user.yml``, so the versions don't need to be "
+"repeated in the plugin."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:144
+msgid ""
+"The returned factor is combined with the other ones of the default plugin, "
+"like the ``compiler.cppstd`` one."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:145
+msgid ""
+"Remove the first comment ``# This file was generated by Conan`` from the "
+"plugin, otherwise Conan will overwrite your changes."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:148
+msgid "With a simple recipe that declares the ``os`` setting:"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:150
+msgid "**conanfile.py**"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:150
+msgid ""
+"from conan import ConanFile\n"
+"\n"
+"class PkgConan(ConanFile):\n"
+"    name = \"pkg\"\n"
+"    version = \"1.0\"\n"
+"    settings = \"os\", \"compiler\", \"build_type\", \"arch\""
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:160
+msgid ""
+"Create the package with glibc 2.31 and consume it from a system with glibc "
+"2.39:"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:162
+msgid ""
+"$ conan create . -pr profiles/linux\n"
+"...\n"
+"$ conan install --requires=pkg/1.0 -pr profiles/linux -s "
+"os.libc.version=2.39\n"
+"...\n"
+"pkg/1.0: Main binary package '961db379303382ad765dee847c5e8e3c9e60f0ed' "
+"missing\n"
+"pkg/1.0: Found compatible package "
+"'59cedab16f2dec1e8dfa57fb4eee791e1643f9af': os.libc.version=2.31"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:172
+msgid ""
+"Using ``-s os.libc.version=2.28`` instead results in a missing binary, as a "
+"binary built against a newer glibc is not compatible with an older one."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:175
+msgid "Some things to take into account:"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:177
+msgid ""
+"Keep the list of libc versions in ``settings_user.yml`` limited to the ones "
+"you actually build with. The plugin generates a compatible candidate for "
+"every older version in that list, and every candidate not found in the cache "
+"is checked in the remotes. Defining the experimental "
+"``core.graph:compatibility_mode=optimized`` conf in "
+"the :ref:`global.conf<reference_config_files_global_conf>` checks all the "
+"compatible candidates in a single request to each remote."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:183
+msgid ""
+"This relies on glibc symbol versioning, and it doesn't cover other system "
+"libraries (SONAMEs). Packages linking against system libraries might be "
+"better served by modeling the Linux distribution, as described at the "
+"beginning of this example."
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:189
+msgid ":ref:`examples_config_files_settings_user`"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:190
+msgid ":ref:`reference_binary_model_custom_compatibility`"
+msgstr ""
+
+#: ../../../examples/config_files/settings/libc.rst:191
+msgid ""
+":ref:`compatibility() method "
+"reference<reference_conanfile_methods_compatibility>`"
+msgstr ""

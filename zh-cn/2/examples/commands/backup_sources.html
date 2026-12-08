@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backing up the sources of third-party dependencies &mdash; conan 2.35.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=2da93098" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/conan.css?v=7d9e9f1e" />
+
+  
+    <link rel="shortcut icon" href="../../_static/conan-favicon.png"/>
+    <link rel="canonical" href="https://projects.localizethedocs.org/conan-docs-l10n/examples/commands/backup_sources.html" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=67265b13"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="Conan runners examples" href="../runners.html" />
+    <link rel="prev" title="Using packages-lists" href="pkglists.html" />
+
+
+
+ 
+
+
+
+</script>
+
+<script type="text/javascript" src="../../ltd-provenance.js"></script>
+<script type="text/javascript" src="../../ltd-current.js"></script>
+<script type="text/javascript" src="../../../../ltd-config.js"></script>
+<script type="text/javascript" src="../../../../ltd-flyout.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/conan-docs-logo-2.svg" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">简介</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ci_tutorial/tutorial.html">CI 教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../devops/devops.html">Devops guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../integrations.html">Integrations</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../examples.html">Examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../conanfile.html">ConanFile methods examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html">Conan extensions examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tools.html">Conan recipe tools examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cross_build.html">Cross-building examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config_files.html">Configuration files examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graph.html">Graph examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dev_flow.html">Developer tools and flows</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../commands.html">Conan commands examples</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pkglists.html">Using packages-lists</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Backing up the sources of third-party dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../runners.html">Conan runners examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../security.html">Conan security examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../knowledge.html">Knowledge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../incubating.html">Incubating features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../whatsnew.html">What’s new in Conan 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">conan</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../examples.html">Examples</a></li>
+          <li class="breadcrumb-item"><a href="../commands.html">Conan commands examples</a></li>
+      <li class="breadcrumb-item active">Backing up the sources of third-party dependencies</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/conan-io/docs/blob/develop2/examples/commands/backup_sources.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="backing-up-the-sources-of-third-party-dependencies">
+<span id="examples-commands-backup-sources"></span><h1>Backing up the sources of third-party dependencies<a class="headerlink" href="#backing-up-the-sources-of-third-party-dependencies" title="Link to this heading"></a></h1>
+<p>The <a class="reference internal" href="../../devops/backup_sources/sources_backup.html#conan-backup-sources"><span class="std std-ref">sources backup feature</span></a> transparently uploads the sources downloaded by recipes
+(from Github releases, project web pages, etc.) to a server of your own, so that future builds are reproducible
+even if the original URLs disappear. By default, those backups are uploaded together with the packages with
+<strong class="command">conan upload</strong>. But what if we want to back up the sources of our dependencies <strong>without</strong> building
+and uploading any package? This is the case for example for populating the backup server from a CI job, or for
+dependencies that are already available in a remote as binaries, and that would be skipped during the upload.</p>
+<p>There are two ways to do that, both ending with the <a class="reference internal" href="../../reference/commands/cache.html#reference-commands-cache"><span class="std std-ref">conan cache backup-upload</span></a> command:</p>
+<ul class="simple">
+<li><p>Retrieving the sources of a full dependency graph with <strong class="command">conan graph info</strong> and <code class="docutils literal notranslate"><span class="pre">tools.build:download_source=True</span></code>.</p></li>
+<li><p>Retrieving the sources of a single recipe with <strong class="command">conan source</strong>.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">backup-upload</span></code> command uploads <strong>all</strong> the source backups that are in the cache,
+regardless of which package they belong to, if any.</p>
+<section id="configuring-the-backup-server">
+<h2>Configuring the backup server<a class="headerlink" href="#configuring-the-backup-server" title="Link to this heading"></a></h2>
+<p>Let’s define the following <a class="reference internal" href="../../reference/config_files/global_conf.html#reference-config-files-global-conf"><span class="std std-ref">global.conf</span></a>, using the URL of a
+backup repository that accepts <code class="docutils literal notranslate"><span class="pre">PUT</span></code> and <code class="docutils literal notranslate"><span class="pre">GET</span></code> HTTP methods
+(see <a class="reference internal" href="../../devops/backup_sources/repositories/artifactory/creating_backup_sources_repo.html#devops-artifactory-backup-sources-repo"><span class="std std-ref">how to create one in Artifactory</span></a>):</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">global.conf</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>core.sources:upload_url=https://myteam.myorg.com/artifactory/backup-sources/
+core.sources:download_urls=["origin", "https://myteam.myorg.com/artifactory/backup-sources/"]
+</pre></div>
+</div>
+</div>
+<p>If the repository requires authentication, define it in the <a class="reference internal" href="../../reference/config_files/source_credentials.html#reference-config-files-source-credentials"><span class="std std-ref">source_credentials.json</span></a> file.
+Check the <a class="reference internal" href="../../devops/backup_sources/sources_backup.html#backup-sources-config"><span class="std std-ref">sources backup configuration</span></a> for the rest of the available configuration items,
+like <code class="docutils literal notranslate"><span class="pre">core.sources:exclude_urls</span></code>.</p>
+</section>
+<section id="backing-up-the-sources-of-a-dependency-graph">
+<h2>Backing up the sources of a dependency graph<a class="headerlink" href="#backing-up-the-sources-of-a-dependency-graph" title="Link to this heading"></a></h2>
+<p>Recipes download their sources in the <code class="docutils literal notranslate"><span class="pre">source()</span></code> method, that is only executed when the package is built from source.
+The <code class="docutils literal notranslate"><span class="pre">tools.build:download_source=True</span></code> conf forces the execution of <code class="docutils literal notranslate"><span class="pre">source()</span></code> for all the packages in the graph,
+even if there are binaries available, without needing to build anything. This can be done with <strong class="command">conan graph info</strong>
+(or <strong class="command">conan install</strong>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conan<span class="w"> </span>graph<span class="w"> </span>info<span class="w"> </span>--requires<span class="o">=</span>libiconv/1.17<span class="w"> </span>-c<span class="w"> </span>tools.build:download_source<span class="o">=</span>True
+</pre></div>
+</div>
+<p>Recall that the <code class="docutils literal notranslate"><span class="pre">conan</span> <span class="pre">graph</span> <span class="pre">info</span></code> can also work with a <code class="docutils literal notranslate"><span class="pre">conanfile.txt/.py</span></code> instead of a <code class="docutils literal notranslate"><span class="pre">--requires</span></code> argument.
+Once the sources are downloaded to the Conan cache (to the <code class="docutils literal notranslate"><span class="pre">core.sources:download_cache</span></code> folder),
+we can upload all of them to the backup server:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conan<span class="w"> </span>cache<span class="w"> </span>backup-upload
+
+--------<span class="w"> </span>Uploading<span class="w"> </span>backup<span class="w"> </span>sources<span class="w"> </span>--------
+Uploading<span class="w"> </span>summary<span class="w"> </span><span class="s1">'8f74213b56238c85a50a5329f77e06198771e70dd9a739779f4c02f65d971313.json'</span><span class="w"> </span>to<span class="w"> </span>backup<span class="w"> </span>sources<span class="w"> </span>server
+Uploading<span class="w"> </span>file<span class="w"> </span><span class="s1">'8f74213b56238c85a50a5329f77e06198771e70dd9a739779f4c02f65d971313'</span><span class="w"> </span>to<span class="w"> </span>backup<span class="w"> </span>sources<span class="w"> </span>server
+Upload<span class="w"> </span>backup<span class="w"> </span>sources<span class="w"> </span><span class="nb">complete</span>
+</pre></div>
+</div>
+<p>Each source is stored in the backup server with the <code class="docutils literal notranslate"><span class="pre">sha256</span></code> of the downloaded file as name, plus a <code class="docutils literal notranslate"><span class="pre">.json</span></code> file with
+the references and original URLs that the file belongs to:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">8f74213b56238c85a50a5329f77e06198771e70dd9a739779f4c02f65d971313.json</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"references"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"libiconv/1.17"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">"https://ftpmirror.gnu.org/gnu/libiconv/libiconv-1.17.tar.gz"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"https://ftp.gnu.org/gnu/libiconv/libiconv-1.17.tar.gz"</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1794226585</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<ul class="simple">
+<li><p>Only the sources downloaded with <code class="docutils literal notranslate"><span class="pre">get()</span></code> or <code class="docutils literal notranslate"><span class="pre">download()</span></code> providing a <code class="docutils literal notranslate"><span class="pre">sha256</span></code> are backed up.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">tools.build:download_source=True</span></code> conf applies to all the packages in the graph, including the
+<code class="docutils literal notranslate"><span class="pre">tool_requires</span></code>, so their sources will be backed up too. It can be restricted to some packages with
+the conf pattern syntax, like <code class="docutils literal notranslate"><span class="pre">-c</span> <span class="pre">libiconv/*:tools.build:download_source=True</span></code>.</p></li>
+<li><p>Sources that were fetched from a URL in <code class="docutils literal notranslate"><span class="pre">core.sources:exclude_urls</span></code> are not uploaded.</p></li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">source()</span></code> method is not executed for the packages whose binaries are skipped from the graph, as they are
+not necessary in the current configuration (for example the dependencies of a shared library that are not
+needed by its consumers). The sources of those packages will not be downloaded, so they will not be backed up either.
+To make sure that the sources of <strong>all</strong> the packages in the graph are retrieved, disable the binaries skip with the
+<code class="docutils literal notranslate"><span class="pre">tools.graph:skip_binaries=False</span></code> conf:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># This will only work for packages in the "host" context, not build tools</span>
+<span class="c1"># Use "-c:a" if you want to download the sources for "tool-requires" too</span>
+$<span class="w"> </span>conan<span class="w"> </span>graph<span class="w"> </span>info<span class="w"> </span>--requires<span class="o">=</span>libiconv/1.17<span class="w"> </span>-c<span class="w"> </span>tools.build:download_source<span class="o">=</span>True<span class="w"> </span>-c<span class="w"> </span>tools.graph:skip_binaries<span class="o">=</span>False
+</pre></div>
+</div>
+</div>
+</section>
+<section id="backing-up-the-sources-of-a-single-recipe">
+<h2>Backing up the sources of a single recipe<a class="headerlink" href="#backing-up-the-sources-of-a-single-recipe" title="Link to this heading"></a></h2>
+<p>If we have the recipe in a folder, for example in the Conan Center Index repository or in our own recipes repository,
+we can run the <strong class="command">conan source</strong> command directly, which only executes the <code class="docutils literal notranslate"><span class="pre">source()</span></code> method
+without building anything:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">conanfile.py</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">conan</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConanFile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">conan.tools.files</span><span class="w"> </span><span class="kn">import</span> <span class="n">get</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ZlibRecipe</span><span class="p">(</span><span class="n">ConanFile</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"zlib"</span>
+    <span class="n">version</span> <span class="o">=</span> <span class="s2">"1.3.1"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">source</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">conan_data</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">][</span><span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">],</span> <span class="n">strip_root</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">conandata.yml</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">sources</span><span class="p">:</span>
+<span class="w">  </span><span class="s">"1.3.1"</span><span class="p p-Indicator">:</span>
+<span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="s">"https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz"</span>
+<span class="w">    </span><span class="nt">sha256</span><span class="p">:</span><span class="w"> </span><span class="s">"9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"</span>
+</pre></div>
+</div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>conan<span class="w"> </span><span class="nb">source</span><span class="w"> </span>.
+Getting<span class="w"> </span>sources<span class="w"> </span><span class="k">for</span><span class="w"> </span>conanfile.py<span class="w"> </span><span class="o">(</span>zlib/1.3.1<span class="o">)</span>
+Calling<span class="w"> </span>source<span class="o">()</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>/home/user/zlib
+Sources<span class="w"> </span>correctly<span class="w"> </span>downloaded<span class="w"> </span>from<span class="w"> </span>https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz
+Uncompressing<span class="w"> </span>zlib-1.3.1.tar.gz<span class="w"> </span>to<span class="w"> </span>.
+
+$<span class="w"> </span>conan<span class="w"> </span>cache<span class="w"> </span>backup-upload
+--------<span class="w"> </span>Uploading<span class="w"> </span>backup<span class="w"> </span>sources<span class="w"> </span>--------
+Uploading<span class="w"> </span>summary<span class="w"> </span><span class="s1">'9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23.json'</span><span class="w"> </span>to<span class="w"> </span>backup<span class="w"> </span>sources<span class="w"> </span>server
+Uploading<span class="w"> </span>file<span class="w"> </span><span class="s1">'9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23'</span><span class="w"> </span>to<span class="w"> </span>backup<span class="w"> </span>sources<span class="w"> </span>server
+Upload<span class="w"> </span>backup<span class="w"> </span>sources<span class="w"> </span><span class="nb">complete</span>
+</pre></div>
+</div>
+<p>This approach can be automated for many recipes by simply looping over their folders, and then uploading
+all the backups at once with a single <code class="docutils literal notranslate"><span class="pre">conan</span> <span class="pre">cache</span> <span class="pre">backup-upload</span></code>.</p>
+</section>
+<section id="using-the-backup">
+<h2>Using the backup<a class="headerlink" href="#using-the-backup" title="Link to this heading"></a></h2>
+<p>Once the sources are in the backup server, any build that has the <code class="docutils literal notranslate"><span class="pre">core.sources:download_urls</span></code> conf above
+will be able to fetch the sources from it when the original URL is not available (or before trying it,
+if the backup server is listed first in <code class="docutils literal notranslate"><span class="pre">core.sources:download_urls</span></code>). See
+<a class="reference internal" href="../../devops/backup_sources/sources_backup.html#conan-backup-sources"><span class="std std-ref">how to run Conan with the backup configured</span></a> for more details.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pkglists.html" class="btn btn-neutral float-left" title="Using packages-lists" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../runners.html" class="btn btn-neutral float-right" title="Conan runners examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026, JFrog.
+      <span class="lastupdated">最后更新于 12月 08, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script>
+
+
+ 
+
+
+</body>
+</html>

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: conan develop\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 09:29+0000\n"
+"POT-Creation-Date: 2026-12-21 18:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -314,9 +314,11 @@ msgstr ""
 msgid "conan config install-pkg"
 msgstr ""
 
-#: ../../../common/experimental_warning.inc:3
+#: ../../../common/preview_warning.inc:3
 msgid ""
-"This feature is experimental and subject to breaking changes. See :ref:`the "
+"This feature is in **preview**. It means that it is very unlikely to be "
+"removed and unlikely to have breaking changes. Maintainers will try as much "
+"as possible to not break it, and only do it if very necessary. See :ref:`the "
 "Conan stability<stability>` section for more information."
 msgstr ""
 
@@ -329,12 +331,12 @@ msgid ""
 "                                [-cc CORE_CONF] [-l LOCKFILE]\n"
 "                                [--lockfile-partial]\n"
 "                                [--lockfile-out LOCKFILE_OUT] [-f]\n"
-"                                [--insecure] [--url URL] [-pr PROFILE]\n"
-"                                [-s SETTINGS] [-o OPTIONS]\n"
+"                                [--insecure] [--url URL] [--force-auth]\n"
+"                                [-pr PROFILE] [-s SETTINGS] [-o OPTIONS]\n"
 "                                [reference]\n"
 "\n"
-"(Experimental) Install the configuration (remotes, profiles, conf), from a\n"
-"Conan package or from a conanconfig.yml file\n"
+"(Preview) Install the configuration (remotes, profiles, conf), from a Conan\n"
+"package or from a conanconfig.yml file\n"
 "\n"
 "positional arguments:\n"
 "  reference             Package reference 'pkg/version' to install\n"
@@ -367,9 +369,12 @@ msgid ""
 "                        Filename of the updated lockfile\n"
 "  -f, --force           Force the re-installation of configuration\n"
 "  --insecure            Allow insecure server connections when using SSL\n"
-"  --url URL             (Experimental) Provide Conan repository URL (for "
-"first\n"
+"  --url URL             (Preview) Provide Conan repository URL (for first\n"
 "                        install without remotes)\n"
+"  --force-auth          (Preview) Force authentication for the remote "
+"provided\n"
+"                        with '--url', for repositories that don't allow\n"
+"                        anonymous access\n"
 "  -pr PROFILE, --profile PROFILE\n"
 "                        Profile to install config\n"
 "  -s SETTINGS, --settings SETTINGS\n"
@@ -488,6 +493,21 @@ msgstr ""
 
 #: ../../../reference/commands/config.rst:189
 msgid ""
+"If the repository does not allow anonymous access, and returns a 404 error "
+"to unauthenticated requests, it is possible (from Conan 2.36) to force the "
+"authentication with ``--force-auth`` (it requires the ``--url`` argument). "
+"This has the same meaning as the ``--force-auth`` argument of ``conan remote "
+"add``:"
+msgstr ""
+
+#: ../../../reference/commands/config.rst:193
+msgid ""
+"$ conan config install-pkg myconf/version --url=<url/conan/remote/repo> --"
+"force-auth"
+msgstr ""
+
+#: ../../../reference/commands/config.rst:198
+msgid ""
 "When specifying the ``--url`` argument, a Conan remote named "
 "``config_install_url`` is created on the fly. That means that if "
 "authentication is desired via env-vars, the env-var names will be "
@@ -495,7 +515,7 @@ msgid ""
 "``CONAN_PASSWORD_CONFIG_INSTALL_URL``."
 msgstr ""
 
-#: ../../../reference/commands/config.rst:193
+#: ../../../reference/commands/config.rst:202
 msgid ""
 "Conan configuration packages can also be parameterized depending on "
 "profiles, settings and options. For example, if some organization would like "
@@ -503,7 +523,7 @@ msgid ""
 "platforms they could do:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:196
+#: ../../../reference/commands/config.rst:205
 msgid ""
 "import os\n"
 "from conan import ConanFile\n"
@@ -520,66 +540,67 @@ msgid ""
 "dst=self.package_folder)"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:212
+#: ../../../reference/commands/config.rst:221
 msgid ""
 "And if they had a layout with different ``global.conf`` for the different "
 "platforms, like:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:214
+#: ../../../reference/commands/config.rst:223
 msgid ""
 "conanfile.py\n"
 "win/global.conf\n"
 "nix/global.conf"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:221
+#: ../../../reference/commands/config.rst:230
 msgid "They could create and upload their configuration package as:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:223
+#: ../../../reference/commands/config.rst:232
 msgid ""
 "$ conan export-pkg . -s os=Windows\n"
 "$ conan export-pkg . -s os=Linux\n"
 "$ conan upload \"*\" -r=remote -c"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:230
+#: ../../../reference/commands/config.rst:239
 msgid "Then, developers could do:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:232
+#: ../../../reference/commands/config.rst:241
 msgid ""
 "$ conan config install-pkg \"myconf/[*]\" -s os=Linux\n"
 "# or even implicitly, if they default build profile defines os=Linux\n"
 "$ conan config install-pkg \"myconf/[*]\""
 msgstr ""
 
-#: ../../../reference/commands/config.rst:239
+#: ../../../reference/commands/config.rst:248
 msgid "And they will get the correct configuration for their platform."
 msgstr ""
 
-#: ../../../reference/commands/config.rst:243
+#: ../../../reference/commands/config.rst:252
 msgid ""
 "If you lock installed configuration packages in a lockfile, you could use "
 "the :ref:`conan lock upgrade-config<reference_commands_lock_upgrade_config>` "
 "command to update such a lockfile."
 msgstr ""
 
-#: ../../../reference/commands/config.rst:249
-#: ../../../reference/commands/config.rst:266
-#: ../../../reference/commands/config.rst:280
+#: ../../../reference/commands/config.rst:258
+#: ../../../reference/commands/config.rst:275
+#: ../../../reference/commands/config.rst:289
+#: ../../../reference/commands/config.rst:302
 msgid "conanconfig.yml"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:251
+#: ../../../reference/commands/config.rst:260
 msgid ""
 "The ``conan config install-pkg`` admits also as an input a yaml "
 "``conanconfig.yml`` file that can contain more than one package requirement, "
 "something like:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:253
+#: ../../../reference/commands/config.rst:262
 msgid ""
 "packages:\n"
 "    - myconf_a/0.1\n"
@@ -587,20 +608,20 @@ msgid ""
 "    - myconf_c/[>=1 <2]"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:261
+#: ../../../reference/commands/config.rst:270
 msgid ""
 "and be used like ``conan config install-pkg .`` or even just ``conan config "
 "install-pkg``."
 msgstr ""
 
-#: ../../../reference/commands/config.rst:263
+#: ../../../reference/commands/config.rst:272
 msgid ""
 "The file also admits the definition of ``urls`` with the same meaning as the "
 "``--url`` command line argument, to simplify the initial installation of "
 "configuration when doing a Conan setup:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:266
+#: ../../../reference/commands/config.rst:275
 msgid ""
 "packages:\n"
 "    - myconf_a/0.1\n"
@@ -610,14 +631,14 @@ msgid ""
 "    - https://my/conan/remote/repo/url"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:277
+#: ../../../reference/commands/config.rst:286
 msgid ""
 "Like in the ``remotes.json`` file, the ``urls`` in the ``conanconfig.yml`` "
 "file can also add the ``verify_ssl`` specifier to disable SSL verification, "
 "with the same behavior as the command line argument ``--insecure``:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:280
+#: ../../../reference/commands/config.rst:289
 msgid ""
 "packages:\n"
 "    - myconf/0.1\n"
@@ -626,7 +647,23 @@ msgid ""
 "      verify_ssl: false"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:292
+#: ../../../reference/commands/config.rst:299
+msgid ""
+"The ``urls`` can also define ``force_auth: true`` (from Conan 2.36), with "
+"the same behavior as the command line argument ``--force-auth``, for "
+"repositories that do not allow anonymous access:"
+msgstr ""
+
+#: ../../../reference/commands/config.rst:302
+msgid ""
+"packages:\n"
+"    - myconf/0.1\n"
+"urls:\n"
+"    - url: https://some.server.com\n"
+"      force_auth: true"
+msgstr ""
+
+#: ../../../reference/commands/config.rst:314
 msgid ""
 "When installing more than 1 configuration package, the order of installation "
 "is important, as the later installed packages can overwrite configuration "
@@ -635,7 +672,7 @@ msgid ""
 "``core.package_id:config_mode`` conf, the order is taken into account."
 msgstr ""
 
-#: ../../../reference/commands/config.rst:296
+#: ../../../reference/commands/config.rst:318
 msgid ""
 "Then any installation or re-installation of packages or updates that change "
 "this order will be raised as an error. For example if after installing the "
@@ -644,7 +681,7 @@ msgid ""
 "that would make ``myconf_a`` to be the latest installed one, not the first."
 msgstr ""
 
-#: ../../../reference/commands/config.rst:300
+#: ../../../reference/commands/config.rst:322
 msgid ""
 "But on the other hand, doing an update with the previous file will not be an "
 "error, because it will re-install the ``myconf_a``, ``myconf_b`` and "
@@ -653,18 +690,18 @@ msgid ""
 "order."
 msgstr ""
 
-#: ../../../reference/commands/config.rst:306
+#: ../../../reference/commands/config.rst:328
 msgid "Configuration packages in lockfiles"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:308
+#: ../../../reference/commands/config.rst:330
 msgid ""
 "When a configuration package is stored in a lockfile, with the ``--lockfile-"
 "out`` argument, it will create an entry in the lockfile ``config_requires`` "
 "entry. This entry has different purposes:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:311
+#: ../../../reference/commands/config.rst:333
 msgid ""
 "When installing configuration packages with ``conan config install-pkg`` "
 "using command line arguments or a ``conanconfig.yml`` file that contains "
@@ -673,7 +710,7 @@ msgid ""
 "version and recipe revision for that package defined in the lockfile."
 msgstr ""
 
-#: ../../../reference/commands/config.rst:312
+#: ../../../reference/commands/config.rst:334
 msgid ""
 "When using a lockfile as input in regular ``conan install/build/create/graph-"
 "info``, etc, it will perform a check of the installed configuration "
@@ -691,7 +728,7 @@ msgid ""
 "installation commands."
 msgstr ""
 
-#: ../../../reference/commands/config.rst:316
+#: ../../../reference/commands/config.rst:338
 msgid "conan config list"
 msgstr ""
 
@@ -731,17 +768,17 @@ msgid ""
 "\n"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:322
+#: ../../../reference/commands/config.rst:344
 msgid "Displays all the Conan built-in configurations. There are 2 groups:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:324
+#: ../../../reference/commands/config.rst:346
 msgid ""
 "``core.xxxx``: These can only be defined in ``global.conf`` and are used by "
 "Conan internally"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:325
+#: ../../../reference/commands/config.rst:347
 msgid ""
 "``tools.xxxx``: These can be defined both in ``global.conf`` and profiles, "
 "and will be used by recipes and tools used within recipes, like "
@@ -766,6 +803,9 @@ msgid ""
 "core.graph:compatibility_mode: (Experimental) Set this to 'optimized' to "
 "enable the improved compatibility behaviour when querying multiple "
 "compatible binaries in remotes\n"
+"core.graph:compatibility_plugin: Set this to 'conancenter' to use "
+"compatibility-conancenter.py, which also accepts ConanCenter binaries from "
+"older compilers\n"
 "core.gzip:compresslevel: The Gzip compression level for Conan artifacts "
 "(default=9)\n"
 "core.net.http:cacert_path: Path containing a custom Cacert file\n"
@@ -892,12 +932,12 @@ msgid ""
 "available. (None by default)\n"
 "tools.build:verbosity: Verbosity of build systems if set. Possible values "
 "are 'quiet' and 'verbose'\n"
-"tools.cmake.cmake_layout:build_folder: (Experimental) Allow configuring the "
-"base folder of the build for local builds\n"
+"tools.cmake.cmake_layout:build_folder: (Preview) Allow configuring the base "
+"folder of the build for local builds\n"
 "tools.cmake.cmake_layout:build_folder_vars: Settings and Options that will "
 "produce a different build folder and different CMake presets names\n"
-"tools.cmake.cmake_layout:test_folder: (Experimental) Allow configuring the "
-"base folder of the build for test_package\n"
+"tools.cmake.cmake_layout:test_folder: (Preview) Allow configuring the base "
+"folder of the build for test_package\n"
 "tools.cmake.cmakedeps:new: Use the new CMakeDeps generator\n"
 "tools.cmake.cmaketoolchain:enabled_blocks: Select the specific blocks to use "
 "in the conan_toolchain.cmake\n"
@@ -924,10 +964,10 @@ msgid ""
 "part of CMAKE_GENERATOR_TOOLSET in CMakeToolchain\n"
 "tools.cmake.cmaketoolchain:toolset_cuda: (Experimental) Path to a CUDA "
 "toolset to use, or version if installed at the system level\n"
-"tools.cmake.cmaketoolchain:user_presets: (Experimental) Select a different "
-"name or relative filepath instead of CMakeUserPresets.json, empty to "
-"disable. A relative filepath (with directory component) enables CMake 4.4+ --"
-"preset-file mode\n"
+"tools.cmake.cmaketoolchain:user_presets: (Preview) Select a different name "
+"or relative filepath instead of CMakeUserPresets.json, empty to disable. A "
+"relative filepath (with directory component) enables CMake 4.4+ --preset-"
+"file mode\n"
 "tools.cmake.cmaketoolchain:user_toolchain: Inject existing user toolchains "
 "at the beginning of conan_toolchain.cmake\n"
 "tools.cmake:cmake_program: Path to CMake executable\n"
@@ -973,10 +1013,10 @@ msgid ""
 "'bazel build --config=config1 ...'\n"
 "tools.graph:skip_binaries: Allow the graph to skip binaries not needed in "
 "the current configuration (True by default)\n"
-"tools.graph:skip_build: (Experimental) Do not expand build/tool_requires\n"
-"tools.graph:skip_test: (Experimental) Do not expand test_requires. If "
-"building it might need 'tools.build:skip_test=True'\n"
-"tools.graph:vendor: (Experimental) If 'build', enables the computation of "
+"tools.graph:skip_build: (Preview) Do not expand build/tool_requires\n"
+"tools.graph:skip_test: (Preview) Do not expand test_requires. If building it "
+"might need 'tools.build:skip_test=True'\n"
+"tools.graph:vendor: (Preview) If 'build', enables the computation of "
 "dependencies of vendoring packages to build them\n"
 "tools.info.package_id:confs: List of existing configuration to be part of "
 "the package ID\n"
@@ -1031,13 +1071,13 @@ msgid ""
 "\n"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:332
+#: ../../../reference/commands/config.rst:354
 msgid ""
 "It is possible to list only the configurations that match a given pattern, "
 "like:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:334
+#: ../../../reference/commands/config.rst:356
 msgid ""
 "$  conan config list proxy\n"
 "core.net.http:clean_system_proxy: If defined, the proxies system env-vars "
@@ -1047,13 +1087,13 @@ msgid ""
 "core.net.http:proxies: Dictionary containing the proxy configuration"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:344
+#: ../../../reference/commands/config.rst:366
 msgid ""
 "These configurations can be defined in ``global.conf``, profile files and "
 "command line, see :ref:`Conan configuration files <reference_config_files>`"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:349
+#: ../../../reference/commands/config.rst:371
 msgid "conan config show"
 msgstr ""
 
@@ -1092,15 +1132,15 @@ msgid ""
 "\n"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:355
+#: ../../../reference/commands/config.rst:377
 msgid "Shows the values of the conf items that match the given pattern."
 msgstr ""
 
-#: ../../../reference/commands/config.rst:357
+#: ../../../reference/commands/config.rst:379
 msgid "For a *global.conf* consisting of"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:359
+#: ../../../reference/commands/config.rst:381
 msgid ""
 "tools.build:jobs=42\n"
 "tools.files.download:retry_wait=10\n"
@@ -1111,11 +1151,11 @@ msgid ""
 "zlib*/:tools.files.download:retry=5"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:369
+#: ../../../reference/commands/config.rst:391
 msgid "You can get all the values:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:371
+#: ../../../reference/commands/config.rst:393
 msgid ""
 "$ conan config show \"*\"\n"
 "\n"
@@ -1128,11 +1168,11 @@ msgid ""
 "zlib*/:tools.files.download:retry_wait: 100"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:383
+#: ../../../reference/commands/config.rst:405
 msgid "Or just those referring to the ``tools.files`` section:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:385
+#: ../../../reference/commands/config.rst:407
 msgid ""
 "$ conan config show \"*tools.files*\"\n"
 "\n"
@@ -1142,13 +1182,13 @@ msgid ""
 "zlib*/:tools.files.download:retry_wait: 100"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:394
+#: ../../../reference/commands/config.rst:416
 msgid ""
 "Notice the first ``*`` in the pattern. This will match all the package "
 "patterns. Removing it will make the command only show global confs:"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:397
+#: ../../../reference/commands/config.rst:419
 msgid ""
 "$ conan config show \"tools.files*\"\n"
 "\n"
@@ -1156,7 +1196,7 @@ msgid ""
 "tools.files.download:retry_wait: 10"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:406
+#: ../../../reference/commands/config.rst:428
 msgid "conan config clean"
 msgstr ""
 
@@ -1191,7 +1231,7 @@ msgid ""
 "\n"
 msgstr ""
 
-#: ../../../reference/commands/config.rst:411
+#: ../../../reference/commands/config.rst:433
 msgid ""
 "Removes all the custom configuration from the Conan home, such as "
 "``remotes.json``, profiles, settings, plugins, extensions, etc. This does "

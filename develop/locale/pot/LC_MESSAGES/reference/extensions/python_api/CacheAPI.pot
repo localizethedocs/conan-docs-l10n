@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: conan develop\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 09:29+0000\n"
+"POT-Creation-Date: 2026-12-21 18:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -60,7 +60,7 @@ msgstr ""
 #: conan.api.subapi.cache.CacheAPI.build_path:6
 #: conan.api.subapi.cache.CacheAPI.export_path:3
 #: conan.api.subapi.cache.CacheAPI.export_source_path:6
-#: conan.api.subapi.cache.CacheAPI.package_path:7
+#: conan.api.subapi.cache.CacheAPI.package_path:9
 #: conan.api.subapi.cache.CacheAPI.source_path:6
 msgid ""
 "This folder is exclusively for **read-only** access, typically for debugging "
@@ -115,7 +115,7 @@ msgstr ""
 #: conan.api.subapi.cache.CacheAPI.export_path:8
 #: conan.api.subapi.cache.CacheAPI.export_source_path:11
 #: conan.api.subapi.cache.CacheAPI.package_metadata_path:10
-#: conan.api.subapi.cache.CacheAPI.package_path:13
+#: conan.api.subapi.cache.CacheAPI.package_path:15
 #: conan.api.subapi.cache.CacheAPI.recipe_metadata_path:9
 #: conan.api.subapi.cache.CacheAPI.source_path:11
 msgid "path to the folder, as a string"
@@ -138,10 +138,10 @@ msgstr ""
 #: conan.api.subapi.cache.CacheAPI.export_path:9
 #: conan.api.subapi.cache.CacheAPI.export_source_path:12
 #: conan.api.subapi.cache.CacheAPI.package_metadata_path:11
-#: conan.api.subapi.cache.CacheAPI.package_path:14
+#: conan.api.subapi.cache.CacheAPI.package_path:16
 #: conan.api.subapi.cache.CacheAPI.recipe_metadata_path:10
 #: conan.api.subapi.cache.CacheAPI.source_path:12
-msgid "ConanExcepcion if the folder doesn't exist"
+msgid "ConanException if the folder doesn't exist"
 msgstr ""
 
 #: ../../../conan_sources/conan/api/subapi/cache.py:docstring of
@@ -196,7 +196,7 @@ msgstr ""
 #: ../../../conan_sources/conan/api/subapi/cache.py:docstring of
 #: conan.api.subapi.cache.CacheAPI.build_path:9
 #: conan.api.subapi.cache.CacheAPI.package_metadata_path:7
-#: conan.api.subapi.cache.CacheAPI.package_path:10
+#: conan.api.subapi.cache.CacheAPI.package_path:12
 msgid ""
 "PkgReference. If it includes recipe revision, that exact revision will be "
 "returned, if it doesn't include recipe revision, it will return the latest "
@@ -226,7 +226,10 @@ msgstr ""
 msgid ""
 "If the recipe implements the :ref:`finalize() "
 "<reference_conanfile_methods_finalize>` method and it has already been "
-"executed, the path of the finalized folder is returned instead."
+"executed, the path of the finalized folder is returned instead. If that "
+"``finalize()`` failed or was interrupted, its folder is still returned, with "
+"a warning, as its contents can be incomplete. The next install will remove "
+"it and run ``finalize()`` again."
 msgstr ""
 
 #: ../../../conan_sources/conan/api/subapi/cache.py:docstring of
@@ -252,7 +255,7 @@ msgstr ""
 #: ../../../conan_sources/conan/api/subapi/cache.py:docstring of
 #: conan.api.subapi.cache.CacheAPI.check_integrity:6
 msgid ""
-"ConanExcepcion if there are corrupted artifacts and return_pkg_list is False"
+"ConanException if there are corrupted artifacts and return_pkg_list is False"
 msgstr ""
 
 #: ../../../conan_sources/conan/api/subapi/cache.py:docstring of
